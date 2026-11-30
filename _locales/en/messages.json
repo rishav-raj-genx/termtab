@@ -296,6 +296,9 @@
   "countdownDate": {
     "message": "Date"
   },
+  "countdownInvalidDate": {
+    "message": "Enter a valid date."
+  },
   "fortuneAnother": {
     "message": "another"
   },

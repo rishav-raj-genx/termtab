@@ -5,7 +5,7 @@ import { WIDGETS, byId } from "../widgets/index.js";
 import { formatClock } from "../widgets/clock.js";
 import { faviconUrl, isSafeUrl, sanitizeLinks, parseLinks } from "../widgets/links.js";
 import { formatZone, zoneLabel } from "../widgets/world.js";
-import { countdownLabel } from "../widgets/countdown.js";
+import { countdownLabel, validDate } from "../widgets/countdown.js";
 import { pushHistory, runCalc, validHistory } from "../widgets/calculator.js";
 import { FORTUNES } from "../data/fortunes.js";
 import { cowsay } from "../widgets/fortune.js";
@@ -66,6 +66,15 @@ test("world: formats a fixed instant and marks working hours", () => {
   assert.equal(formatZone(at, "Asia/Seoul", false).time, "9:30 AM");
   assert.equal(formatZone(at, "Not/AZone", true), null);
   assert.equal(zoneLabel("America/Los_Angeles"), "Los Angeles");
+});
+
+test("countdown date validation rejects calendar rollover", () => {
+  for (const date of ["2026-02-31", "2026-02-29", "2026-13-01", ""]) {
+    assert.equal(validDate(date), false, date);
+  }
+  for (const date of ["2028-02-29", "2026-12-31"]) {
+    assert.equal(validDate(date), true, date);
+  }
 });
 
 test("countdown label", () => {
