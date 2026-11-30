@@ -43,6 +43,7 @@ export function enableDrag({ grid, getLayout, setLayout }) {
       if (!drag) {
         if (Math.hypot(ev.clientX - start.x, ev.clientY - start.y) < THRESHOLD) return;
         drag = begin(ev);
+        document.addEventListener("keydown", onDragKey);
       }
       drag.floating.style.left = ev.clientX - drag.dx + "px";
       drag.floating.style.top = ev.clientY - drag.dy + "px";
@@ -58,6 +59,8 @@ export function enableDrag({ grid, getLayout, setLayout }) {
       ph.removeEventListener("pointermove", move);
       ph.removeEventListener("pointerup", up);
       ph.removeEventListener("pointercancel", cancel);
+      document.removeEventListener("keydown", onDragKey);
+      if (ph.hasPointerCapture(e.pointerId)) ph.releasePointerCapture(e.pointerId);
       if (!drag) return;
       drag.floating.remove();
       drag.slot.remove();
@@ -69,6 +72,11 @@ export function enableDrag({ grid, getLayout, setLayout }) {
     }
     const up = () => end(true);
     const cancel = () => end(false);
+    function onDragKey(ev) {
+      if (ev.key !== "Escape") return;
+      ev.preventDefault();
+      end(false);
+    }
 
     ph.setPointerCapture(e.pointerId);
     ph.addEventListener("pointermove", move);
